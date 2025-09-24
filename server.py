@@ -9,9 +9,16 @@ def server() :
 
     server.listen(5)
     conn, addr = server.accept()
-    print(f"Client connected on server: {addr}")
-    Clients = []
-    def send_msg():
+
+    print(f"Connected by {addr}")
+
+    user = conn.recv(1024).decode()
+    conn.send()
+
+    conn.close()
+    
+
+
         
 
         
