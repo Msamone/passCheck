@@ -10,16 +10,26 @@ server.bind((host, port))
 server.listen(5)
 print("Server waite connecting..")
 conn, addr = server.accept()
-
 print(f"Connected by {addr}")
 
-user = conn.recv(1024).decode()
-print(f"Messege of user: {user}")
+while True:
+    user_msg = conn.recv(1024).decode()
+    print(f"Messege of user: {user_msg}")
+    
+    server_msg = input("Server message: ")
+    if server_msg.strip() == "":
+        print("Server disconnected")
+        break
 
-conn.send(input().encode())
+    conn.send(server_msg.encode())
+
+
+    
 
 conn.close()
 server.close()
+
+
     
 
 
